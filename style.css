@@ -1,0 +1,188 @@
+/* L'atelier de Sevy — apercu LocWeb. Ecume, sable mouille, bois flotte, encre de mer, corde, nacre. */
+:root {
+  --ecume: #eef1ec;
+  --ecume-2: #e3e8e1;
+  --sable: #d9cbb6;
+  --flotte: #6f6258;
+  --encre: #1e3640;
+  --encre-2: #2c4a55;
+  --corde: #b58a5a;
+  --nacre: #e7c8bb;
+  --blanc: #fbfcfa;
+  --titre: 'Della Respira', Georgia, serif;
+  --texte: 'Karla', system-ui, sans-serif;
+  --main: 'Nanum Pen Script', 'Comic Sans MS', cursive;
+  --bord: clamp(18px, 4vw, 56px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--ecume); color: var(--encre); font: 400 1.05rem/1.65 var(--texte); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--corde); outline-offset: 3px; }
+
+.apercu-bandeau { background: var(--encre); color: var(--nacre); text-align: center; font-size: .8rem; letter-spacing: .06em; padding: 6px 12px; }
+
+/* En-tete */
+.tete { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 28px; padding: 16px var(--bord); background: rgba(238, 241, 236, .9); backdrop-filter: blur(10px); transition: box-shadow .3s, padding .3s; }
+.tete.colle { box-shadow: 0 1px 0 rgba(30, 54, 64, .12); padding-top: 10px; padding-bottom: 10px; }
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.marque-signe { width: 34px; height: 34px; }
+.marque-signe path { fill: var(--nacre); stroke: var(--encre); stroke-width: 1.6; stroke-linejoin: round; }
+.marque-signe .stries { fill: none; }
+.marque-texte { font: 400 1.45rem/1 var(--titre); }
+.menu { display: flex; gap: 26px; }
+.menu a { text-decoration: none; font-weight: 500; font-size: .98rem; padding: 4px 0; border-bottom: 1px solid transparent; transition: border-color .25s; }
+.menu a:hover { border-bottom-color: var(--corde); }
+.menu a[aria-current="page"] { border-bottom-color: var(--corde); color: var(--encre-2); }
+.tete-cta { text-decoration: none; font-weight: 700; padding: 9px 18px; border-radius: 999px; background: var(--encre); color: var(--blanc); font-variant-numeric: tabular-nums; }
+.burger { display: none; width: 44px; height: 44px; border: 0; background: none; padding: 10px; cursor: pointer; }
+.burger span { display: block; height: 2px; background: var(--encre); margin: 6px 0; transition: transform .3s; }
+.burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* Boutons, titres */
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: background .25s, color .25s, transform .25s; }
+.bouton:hover { transform: translateY(-2px); }
+.bouton-plein { background: var(--encre); color: var(--blanc); }
+.bouton-plein:hover { background: var(--encre-2); }
+.bouton-ligne { border: 1.5px solid var(--encre); color: var(--encre); }
+.bouton-ligne:hover { background: var(--encre); color: var(--blanc); }
+.sur-titre { font: 400 1.7rem/1 var(--main); color: var(--corde); margin-bottom: 10px; }
+h2 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem); }
+
+/* Hero : la branche et les creations suspendues */
+.hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(36px, 6vw, 80px) var(--bord) clamp(56px, 8vw, 110px); max-width: 1320px; margin: 0 auto; }
+.lieu { font: 400 1.6rem/1 var(--main); color: var(--corde); margin-bottom: 14px; }
+.hero h1 { font-size: clamp(2.7rem, 1.6rem + 4.4vw, 5.2rem); letter-spacing: -.01em; }
+.hero-intro { margin: 24px 0 32px; max-width: 32em; color: var(--flotte); font-size: 1.12rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.mobile { position: relative; height: clamp(440px, 46vw, 600px); }
+.branche { position: absolute; inset: 0 0 auto 0; width: 100%; height: 70px; filter: drop-shadow(0 8px 10px rgba(30, 54, 64, .18)); }
+.pend { position: absolute; top: 36px; margin: 0; width: 28%; transform-origin: 50% 0; animation: balance var(--duree, 6s) ease-in-out infinite alternate; }
+.pend::before { content: ""; display: block; width: 2px; height: var(--fil); margin: 0 auto; background: repeating-linear-gradient(180deg, var(--corde) 0 5px, #9c744a 5px 7px); }
+.pend img { border-radius: 4px; box-shadow: 0 18px 30px -12px rgba(30, 54, 64, .45); aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.pend figcaption { position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%) rotate(-4deg); white-space: nowrap; background: var(--sable); color: var(--encre); font: 400 1.35rem/1 var(--main); padding: 6px 12px 7px; border-radius: 3px; box-shadow: 0 4px 10px rgba(30, 54, 64, .15); }
+.pend-1 { left: 4%; z-index: 2; }
+.pend-2 { left: 37%; animation-delay: -2s; }
+.pend-3 { left: 69%; animation-delay: -4s; }
+.pend-3 figcaption { transform: translateX(-50%) rotate(3deg); }
+@keyframes balance { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+
+/* Creations */
+.creations { padding: clamp(64px, 9vw, 120px) var(--bord); background: var(--blanc); }
+.titre-section { max-width: 760px; margin: 0 auto clamp(36px, 5vw, 60px); text-align: center; }
+.titre-section > p:last-child { margin-top: 16px; color: var(--flotte); }
+.grille { list-style: none; margin: 0 auto; padding: 0; max-width: 1240px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 26px); }
+.carte { background: var(--ecume); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+.carte img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* La photo Instagram porte un texte en haut : on cadre plus bas. */
+img[src$="suspension-coquillages.jpg"] { object-position: 50% 85%; }
+.carte > div { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.carte h3 { font-size: 1.6rem; }
+.carte p { color: var(--flotte); }
+.etiquette { align-self: flex-start; margin-top: auto; font: 400 1.45rem/1 var(--main); background: var(--sable); padding: 5px 12px 6px; border-radius: 3px; transform: rotate(-2deg); }
+.carte-texte { background: var(--encre); color: var(--blanc); justify-content: flex-end; }
+.carte-texte p { color: var(--sable); }
+.carte-texte h3 { font-size: 2rem; }
+.lien { margin-top: auto; color: var(--nacre); font-weight: 700; text-underline-offset: 4px; }
+
+/* Atelier */
+.atelier { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 90px); align-items: center; padding: clamp(64px, 9vw, 120px) var(--bord); max-width: 1240px; margin: 0 auto; }
+.portrait { margin: 0; position: relative; }
+.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 200px 200px 6px 6px; }
+.portrait::after { content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 1.5px solid var(--corde); border-radius: 200px 200px 6px 6px; z-index: -1; }
+.atelier-texte h2 { margin-bottom: 24px; }
+blockquote { margin: 0 0 22px; font: 400 clamp(1.35rem, 1.1rem + .8vw, 1.7rem)/1.4 var(--titre); color: var(--encre-2); padding-left: 20px; border-left: 2px solid var(--corde); }
+.atelier-texte > p { color: var(--flotte); }
+.etapes { list-style: none; counter-reset: e; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.etapes li { counter-increment: e; display: grid; gap: 4px; padding-top: 14px; border-top: 1.5px solid var(--sable); }
+.etapes li::before { content: counter(e); font: 400 1.6rem/1 var(--main); color: var(--corde); }
+.etapes b { font: 400 1.35rem/1.1 var(--titre); }
+.etapes span { color: var(--flotte); font-size: .95rem; }
+
+/* Boutique */
+.boutique { background: var(--encre); color: var(--blanc); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; padding: clamp(64px, 9vw, 120px) max(var(--bord), calc((100% - 1240px) / 2)); }
+.boutique-photos { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; align-items: end; }
+.boutique-photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; }
+.boutique-photos img + img { aspect-ratio: 9 / 14; transform: translateY(28px); }
+.boutique .sur-titre { color: var(--nacre); }
+.boutique-texte > p:not(.sur-titre) { margin: 18px 0 26px; color: var(--sable); }
+.infos { margin: 0 0 28px; display: grid; gap: 14px; }
+.infos div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(217, 203, 182, .2); }
+.infos dt { font: 400 1.4rem/1.2 var(--main); color: var(--nacre); }
+.infos dd { margin: 0; font-weight: 500; }
+.boutique .bouton-plein { background: var(--nacre); color: var(--encre); }
+.boutique .bouton-plein:hover { background: var(--blanc); }
+
+/* Sur commande */
+.sur-commande { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(64px, 9vw, 120px) var(--bord); max-width: 1240px; margin: 0 auto; }
+.sur-commande h2 + p { margin-top: 18px; color: var(--flotte); }
+.idees { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.idees li { background: var(--blanc); padding: 18px 22px 18px 54px; border-radius: 6px; position: relative; }
+.idees li::before { content: ""; position: absolute; left: 22px; top: 24px; width: 14px; height: 14px; border-radius: 50% 50% 50% 0; background: var(--nacre); transform: rotate(-45deg); }
+
+/* Contact */
+.contact { padding: clamp(56px, 8vw, 100px) var(--bord); background: var(--ecume-2); text-align: center; }
+.contact h2 { font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem); max-width: 18em; margin: 0 auto 32px; }
+.contact-liens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 1100px; margin: 0 auto; }
+.contact-lien { display: grid; gap: 4px; padding: 20px; background: var(--blanc); border-radius: 6px; text-decoration: none; font-weight: 700; transition: transform .25s, box-shadow .25s; }
+.contact-lien:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -14px rgba(30, 54, 64, .4); }
+.contact-lien small { font: 400 1.35rem/1 var(--main); color: var(--corde); }
+
+/* Pied */
+.pied { background: var(--encre); color: var(--sable); text-align: center; padding: 44px var(--bord); display: grid; gap: 6px; }
+.pied-marque { font: 400 1.8rem/1 var(--titre); color: var(--blanc); }
+.pied-petit { font-size: .85rem; opacity: .7; }
+
+/* Apparitions */
+.js .revele { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+.js .revele.vu { opacity: 1; transform: none; }
+
+@media (max-width: 1000px) {
+  .menu { position: fixed; inset: var(--haut-tete, 70px) 0 auto 0; flex-direction: column; gap: 0; background: var(--ecume); padding: 8px var(--bord) 20px; transform: translateY(-120%); visibility: hidden; transition: transform .35s, visibility .35s; z-index: -1; box-shadow: 0 20px 30px rgba(30, 54, 64, .15); }
+  .menu.ouvert { transform: none; visibility: visible; }
+  .menu a { padding: 14px 0; border-bottom: 1px solid rgba(30, 54, 64, .1); font-size: 1.1rem; }
+  .burger { display: block; }
+  .tete-cta { display: none; }
+  .hero, .atelier, .boutique, .sur-commande { grid-template-columns: 1fr; }
+  .grille { grid-template-columns: 1fr 1fr; }
+  .contact-liens { grid-template-columns: 1fr 1fr; }
+  .portrait { max-width: 420px; }
+}
+@media (max-width: 640px) {
+  .grille, .contact-liens, .etapes { grid-template-columns: 1fr; }
+  .mobile { height: 360px; }
+  .pend { width: 31%; }
+  .pend figcaption { font-size: 1rem; padding: 3px 7px 4px; }
+  .pend-1 figcaption { left: 0; transform: rotate(-4deg); }
+  .pend-3 figcaption { left: auto; right: 0; transform: rotate(3deg); }
+  .marque-texte { font-size: 1.25rem; }
+  .boutique-photos img + img { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .revele { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Pages SEO : fil d'Ariane, en-tete de page, FAQ */
+.ariane { max-width: 1240px; margin: 0 auto; padding: 18px var(--bord) 0; display: flex; gap: 8px; font-size: .85rem; color: var(--flotte); }
+.ariane a { color: var(--flotte); text-decoration: none; }
+.ariane a::after { content: "›"; margin-left: 8px; color: var(--corde); }
+.ariane span { color: var(--encre); font-weight: 500; }
+.page-entete { max-width: 860px; margin: 0 auto; padding: clamp(36px, 6vw, 80px) var(--bord) clamp(40px, 6vw, 72px); text-align: center; }
+.page-entete h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.4rem); }
+.page-entete > p:not(.sur-titre) { margin: 18px auto 28px; color: var(--flotte); font-size: 1.08rem; max-width: 36em; }
+.faq { padding: clamp(56px, 8vw, 100px) var(--bord); max-width: 900px; margin: 0 auto; }
+.faq-titre { text-align: center; margin-bottom: 26px; }
+.faq-liste { display: grid; gap: 10px; }
+.faq details { background: var(--blanc); border-left: 3px solid var(--sable); padding: 4px 22px; border-radius: 4px; transition: border-color .3s; }
+.faq details[open] { border-left-color: var(--corde); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 30px 16px 0; position: relative; font-weight: 700; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font: 400 2rem/1 var(--main); color: var(--corde); transition: transform .3s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { color: var(--flotte); padding-bottom: 18px; }
